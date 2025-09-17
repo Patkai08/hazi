@@ -203,22 +203,321 @@ namespace hazi
             Console.WriteLine($"A körív területe: {terulet}");
             Console.WriteLine($"A határoló ív hossza: {hatarolo}");
         }
+
+        static void F15()
+        {
+        Console.Write("Kérem a számot:");
+        int szam = int.Parse(Console.ReadLine());
+            for(int i = 0; i <= szam; i++)
+            {
+                Console.Write(i);
+                if(i < szam)
+                {
+                    Console.Write(" ");
+                }
+            }
+        }
+
+        static void F16()
+        {
+            Console.Write("Kérem a számot: ");
+            string input = (Console.ReadLine());
+            if (int.TryParse(input, out int szam) && szam > 0)
+            {
+                for (int i = 1; i <= szam; i++)
+                {
+                    Console.WriteLine(i);
+                }
+            }
+        }
+
+        static void F17()
+        {
+            Console.Write("Kérem a számot:");
+            int szam = int.Parse(Console.ReadLine());
+            for (int i = 1;i <= szam; i++)
+            {
+                if (szam % i == 0)
+                {
+                    Console.WriteLine(i);
+                }
+            }
+        }
+
+        static void F18()
+        {
+            Console.Write("Kérem a számot:");
+            int szam = int.Parse(Console.ReadLine());
+            int osszeg = 0;
+            for (int i = 1;i <= szam; i++)
+            {
+                if (szam % i == 0)
+                {
+                    osszeg += i;
+                }
+            }
+            Console.WriteLine(osszeg);
+        }
+        static void F19()
+        {
+            Console.Write("Kérem a számot:");
+            int szam = int.Parse(Console.ReadLine());
+            int tokeletes = 0;
+            for (int i = 1;i <= szam; i++)
+            {
+                if ((szam % i) == 0)
+                {
+                    tokeletes += i;
+                }
+                
+            }
+            if (szam * 2 == tokeletes)
+            {
+                Console.WriteLine("Tökéletes a szám");
+            }
+            else
+            {
+                Console.WriteLine("Nem tökéletes szám");
+            }
+        }
+
+        static void F20()
+        {
+            Console.WriteLine("Kérem a hatványalapot:");
+            int alap = int.Parse(Console.ReadLine());
+            Console.WriteLine("Kérem a kitevőt:");
+            int kitevo = int.Parse(Console.ReadLine());
+            double ertek = Math.Pow(alap, kitevo);
+            Console.WriteLine($"Hatványalap: {alap}");
+            Console.WriteLine($"Kitevő: {kitevo}");
+            Console.WriteLine($"Hatványérték: {ertek}");
+        }
+        
+        static void F21()
+        {
+            Console.WriteLine("Kérem a számot:");
+            int pozitiv = int.Parse(Console.ReadLine());
+            while (pozitiv <= 0)
+            {
+                Console.WriteLine("Kérem a számot:");
+                pozitiv = int.Parse(Console.ReadLine());
+            }
+            Console.WriteLine($"A szám pozitív: {pozitiv}");
+        }
+
+        static void F22()
+        {
+            int szam = 0;
+            int osszeg = 0;
+            while (szam < 10)
+            {
+                Console.WriteLine("Kérem a számokat:");
+                szam = int.Parse(Console.ReadLine());
+                if (szam < 10)
+                {
+                    osszeg += szam;
+                }
+            }
+            Console.WriteLine($"A számok összege: {osszeg}");
+        }
+
+        static void F23()
+        {
+            Console.Write("Kérek egy egész számot: ");
+            int szam = int.Parse(Console.ReadLine());
+
+            int eredeti = szam;
+            Console.Write($"{eredeti} = ");
+
+
+            while (szam % 2 == 0)
+            {
+                Console.Write("2*");
+                szam = szam / 2;
+            }
+
+
+            Console.WriteLine(szam);
+        }
+        static void F24()
+        {
+            Console.WriteLine("Kérem az alma szót:");
+            string alma = Console.ReadLine();
+            if (alma == "alma")
+            {
+                Console.WriteLine("Az alma gyümölcs!");
+            }
+            else
+            {
+                Console.WriteLine("Nem az alma szót írta!");
+            }
+        }
+        static void F25()
+        {
+            Console.Write("Kérek egy egész számot: ");
+            int szam = int.Parse(Console.ReadLine());
+
+            int eredeti = szam;
+
+            while (szam >= 3)
+            {
+                szam -= 3;
+            }
+
+            int maradek = szam;
+            int osztas = (eredeti - maradek) / 3;
+
+            Console.WriteLine($"{eredeti} = {osztas} * 3 + {maradek}");
+        }
+
+        static void F26()
+        {
+            Console.WriteLine("Kérem a számot:");
+            int prim = int.Parse(Console.ReadLine());
+            int szam = 0;
+            for(int i = 0; i < prim; i++)
+            {
+                if(szam % i == 0)
+                {
+                    prim++;
+                }
+            }
+            if (szam == 2)
+            {
+                Console.WriteLine("A szám prím.");
+            }
+            else
+            {
+                Console.WriteLine("A szám nem prím.");
+            }
+        }
+        static void F27()
+        {
+            Console.Write("Adj meg egy számot: ");
+            int n = int.Parse(Console.ReadLine());
+
+            for (int i = 2; i <= n; i++)
+            {
+                bool prim = true;
+
+                for (int j = 2; j < i; j++)
+                {
+                    if (i % j == 0)
+                    {
+                        prim = false;
+                    }
+                }
+
+                if (prim)
+                {
+                    Console.WriteLine(i);
+                }
+            }
+        }
+
+        static void F28()
+        {
+            Console.Write("Adj meg egy számot: ");
+            int szam = int.Parse(Console.ReadLine());
+
+            Console.WriteLine($"{szam} prímosztói:");
+
+            for (int i = 2; i <= szam; i++)
+            {
+                bool prim = true;
+
+                for (int j = 2; j < i; j++)
+                {
+                    if (i % j == 0)
+                    {
+                        prim = false;
+                        break;
+                    }
+                }
+
+                if (prim && szam % i == 0)
+                {
+                    Console.WriteLine(i);
+                }
+            }
+        }
+
+        static void F29()
+        {
+            Console.Write("Adj meg egy számot: ");
+            int n = int.Parse(Console.ReadLine());
+
+            Console.WriteLine($"{n} prímtényezős felbontása:");
+
+            int eredeti = n;
+
+            for (int i = 2; i <= n; i++)
+            {
+                bool prim = true;
+                for (int j = 2; j < i; j++)
+                {
+                    if (i % j == 0)
+                    {
+                        prim = false;
+                        break;
+                    }
+                }
+
+                while (prim && n % i == 0)
+                {
+                    Console.Write(i + " ");
+                    n /= i;
+                }
+            }
+
+            Console.WriteLine();
+        }
+
+        static void F30()
+        {
+            Console.Write("Adj meg az első számot: ");
+            int a = int.Parse(Console.ReadLine());
+
+            Console.Write("Adj meg a második számot: ");
+            int b = int.Parse(Console.ReadLine());
+
+            int kisebb = (a < b) ? a : b;
+            int lnko = 1;
+
+            for (int i = 1; i <= kisebb; i++)
+            {
+                if (a % i == 0 && b % i == 0)
+                {
+                    lnko = i;
+                }
+            }
+
+            Console.WriteLine($"A két szám legnagyobb közös osztója: {lnko}");
+        }
+
+        static void F31()
+        {
+            Console.Write("Adj meg az első számot: ");
+            int a = int.Parse(Console.ReadLine());
+
+            Console.Write("Adj meg a második számot: ");
+            int b = int.Parse(Console.ReadLine());
+
+            int max = (a > b) ? a : b;
+            int lkkt = max;
+
+            while (lkkt % a != 0 || lkkt % b != 0)
+            {
+                lkkt++;
+            }
+
+            Console.WriteLine($"A két szám legkisebb közös többszöröse: {lkkt}");
+        }
+
+
         static void Main(string[] args)
         {
-            F1();
-            F2();
-            F3();
-            F4();
-            F5();
-            F6();
-            F7();
-            F8();
-            F9();
-            F10();
-            F11();
-            F12();
-            F13();
-            F14();
+
         }
     }
 }
